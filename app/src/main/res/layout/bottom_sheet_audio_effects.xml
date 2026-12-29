@@ -1,0 +1,207 @@
+<ScrollView
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:background="@drawable/bg_main_gradient">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="تنظیمات صدا و اکولایزر"
+            android:textColor="#00F5FF"
+            android:shadowColor="#00F5FF"
+            android:shadowRadius="12"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="تغییرات به‌صورت زنده اعمال و ذخیره می‌شوند."
+            android:textSize="13sp"
+            android:alpha="0.7"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_card"
+            android:padding="14dp">
+
+            <!-- Equalizer -->
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_eq"
+                android:textColor="#FF7AB6"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="اکولایزر"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="حالت اکولایزر"
+                android:textStyle="bold"/>
+
+            <Spinner
+                android:id="@+id/sp_eq_preset"
+                android:background="@drawable/bg_neon_field"
+                android:popupBackground="@drawable/bg_neon_popup"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/tv_eq_unavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="برای دسترسی به اکولایزر، ابتدا یک آهنگ پخش کنید."
+                android:visibility="gone"
+                android:alpha="0.7"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="تنظیم دستی فرکانس‌ها"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:id="@+id/container_eq_bands"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="8dp"/>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_card"
+            android:padding="14dp">
+
+            <!-- Bass Boost -->
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_bass"
+                android:textColor="#FF7AB6"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="تقویت بیس (Bass Boost)"/>
+
+            <TextView
+                android:id="@+id/tv_bass_strength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="شدت: 0"/>
+
+            <SeekBar
+                android:id="@+id/seek_bass_strength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="1000"/>
+
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_card"
+            android:padding="14dp">
+
+            <!-- Virtualizer -->
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_virtualizer"
+                android:textColor="#FF7AB6"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="افکت فضایی (Virtualizer)" />
+
+            <TextView
+                android:id="@+id/tv_virtualizer_strength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="شدت: 0" />
+
+            <SeekBar
+                android:id="@+id/seek_virtualizer_strength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="1000" />
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_glass_card"
+            android:padding="14dp">
+
+            <!-- Visualizer -->
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_visualizer"
+                android:textColor="#FF7AB6"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="نمایشگر موج صدا (Visualizer)" />
+
+            <TextView
+                android:id="@+id/tv_visualizer_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="برای نمایش موج، اندروید به مجوز RECORD_AUDIO نیاز دارد. این قابلیت صدای محیط را ضبط یا ذخیره نمی‌کند."
+                android:textSize="12sp"
+                android:alpha="0.7" />
+
+
+        </LinearLayout>
+
+        <!-- Close -->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_apply_effects"
+            android:background="@drawable/bg_neon_button"
+            app:backgroundTint="@null"
+            android:textColor="#FFFFFF"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="بستن"/>
+
+    </LinearLayout>
+
+</ScrollView>
